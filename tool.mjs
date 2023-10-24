@@ -8,3 +8,9 @@ export function validate(checks) {
   });
 }
 
+export function report(checks) {
+  const items = validate(checks);
+  return { total: items.length, passed: items.filter(x=>x.result==='pass').length,
+    unresolved: items.filter(x=>x.result==='hold').map(x=>x.label), skipped: items.filter(x=>x.result==='skip').map(x=>x.label) };
+}
+
